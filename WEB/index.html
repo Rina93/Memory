@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory</title>
+    <link rel="stylesheet" href="site.css">
+</head>
+
+<body>
+    <div>
+        <button class="game-button" onclick="setVisibleGame('easy')">easy</button>
+        <button class="game-button" onclick="setVisibleGame('medium')">medium</button>
+        <button class="game-button" onclick="setVisibleGame('hard')">hard</button>
+
+        <div style="margin-left: 15px; display:inline-block">Таймер: <span id="timer"></span></div>
+    </div>
+
+    <div class="game" id="easy">
+        <h3 style="width: 500px;
+    background-color: #a3f1a3;
+    padding: 10px;">Перед вами сейчас будут появляться разные цвета, ваша цель
+            запомнить их в определенном порядке и воспроизвести его.</h3>
+        <div class="field w-500" style="height: 170px;">
+            <div class="box f-left" id="box1"></div>
+            <div id="game1-answers" class="f-right">
+                <div class="f-left">
+                    <div class="m-10">
+                        <label for="game1-answer1">1</label>
+                        <select id="game1-answer1" class="game1-answer">
+                        </select>
+                    </div>
+                    <div class="m-10">
+                        <label for="game1-answer2">2</label>
+                        <select id="game1-answer2" class="game1-answer">
+                        </select>
+                    </div>
+                    <div class="m-10">
+                        <label for="game1-answer3">3</label>
+                        <select id="game1-answer3" class="game1-answer">
+                        </select>
+                    </div>
+                </div>
+                <div class="f-right ml-10">
+                    <div class="m-10">
+                        <label for="game1-answer4">4</label>
+                        <select id="game1-answer4" class="game1-answer">
+                        </select>
+                    </div>
+                    <div class="m-10">
+                        <label for="game1-answer5">5</label>
+                        <select id="game1-answer5" class="game1-answer">
+                        </select>
+                    </div>
+                    <div class="m-10">
+                        <label for="game1-answer6">6</label>
+                        <select id="game1-answer6" class="game1-answer">
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex w-500" style="justify-content: space-between">
+            <div class="d-flex">
+                <label for="game1-slider">Время демонстрации: </label>
+                <input id="game1-slider" type="range" />
+            </div>
+            <div>
+                <button id="game1-start" style="padding-left: 20px; padding-right: 20px"
+                    onclick="startGame1()">></button>
+                <button id="game1-send" onclick="checkColor()" disabled>Отправить</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="game d-none" id="medium">
+        <h3 style="width: 500px;
+    background-color: #a3f1a3;
+    padding: 10px;">Нужно как можно быстрее решить пример</h3>
+        <div class="d-flex w-500 field" style="flex-direction: column">
+            <div class="d-flex" style="justify-content: space-between;margin-bottom:15px;">
+                <button class="ml-10 p-10" id="game2-start" style="padding-left: 15px; padding-right: 15px"
+                    onclick="funcMath()">></button>
+                <span id="equation" class="my-a p-10"
+                    style="background-color: lightgreen; min-width: 70px; height: 20px;"></span>
+                <div>
+                    <label for="game2-slider">Количество примеров </label>
+                    <div>
+                        5 <input min="5" max="15" step="1" id="game2-slider" type="range" /> 15
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex" style="justify-content: space-between; align-items: flex-end;">
+                <div style="padding: 30px; background-color: #87CEFA">
+                    <label for="game2-answer">Ответ:</label>
+                    <input id="game2-answer"></input>
+                </div>
+                <button style="height:40px" id="game2-send" onclick="answerTask()" disabled>Отправить</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="game d-none" id="hard">
+        <h3 style="width: 500px;
+    background-color: #a3f1a3;
+    padding: 10px;">Нужно найти одинаковые картинки</h3>
+        <div class="d-flex w-500 field" style="flex-direction: column">
+            <div class="d-flex" style="flex-direction: column">
+                <div class="d-flex">
+                    <div class="sbox"></div>
+                    <div class="sbox"></div>
+                    <div class="sbox"></div>
+                    <div class="sbox"></div>
+                    <div class="sbox"></div>
+                    <div class="sbox"></div>
+                </div>
+                <div class="d-flex">
+                    <div class="sbox"></div>
+                    <div class="sbox"></div>
+                    <div class="sbox"></div>
+                    <div class="sbox"></div>
+                    <div class="sbox"></div>
+                    <div class="sbox"></div>
+                </div>
+            </div>
+            <div class="d-flex" style="justify-content: center;">
+                <div class="mr-25">
+                    <label for="game3-slider">Время для решения: </label>
+                    <div>
+                        8 <input min="8" max="30" step="1" id="game3-slider" type="range" /> 30
+                    </div>
+                </div>
+                <button id="game3-start" class="game3-start p-10" style="padding-left: 15px; padding-right: 15px"
+                    onclick="startCardGame()">></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="banner" class="d-flex d-none" style="width: 600px;
+    height: 400px;
+    background: rgb(217, 217, 217);
+    position: absolute;
+    left: 15px;
+    top: 15px;">
+        <div style="width: 300px; border: 2px solid black; background: no-repeat url('./fox.png')"></div>
+        <div style="width: 300px; border: 2px solid black;">
+            <p id="banner-text" style="padding:10px;">
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

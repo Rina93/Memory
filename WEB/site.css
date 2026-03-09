@@ -1,0 +1,71 @@
+* {
+    font-family: "Comic Sans MS", "Comic Sans", cursive;
+}
+
+.active-button {
+    background-color: #dbdbdb;
+}
+
+h3 {
+    font-weight: normal;
+}
+
+.mr-25 {
+    margin-right: 25px;
+}
+
+.d-flex {
+    display: flex;
+}
+
+.d-none {
+    display: none;
+}
+
+.f-right {
+    float: right;
+}
+
+.f-left {
+    float: left;
+}
+
+.w-500 {
+    width: 500px;
+}
+
+.ml-10 {
+    margin-left: 10px;
+}
+
+.mr-10 {
+    margin-right: 10px;
+}
+
+.box {
+    width: 180px;
+    height: 150px;
+    background-color: rgba(157, 62, 213, 147);
+}
+
+.sbox {
+    width: 70px;
+    height: 70px;
+    background-color: rgba(157, 62, 213, 147);
+    margin: 10px;
+
+    cursor: pointer;
+}
+
+.m-10 {
+    margin: 10px;
+}
+
+.p-10 {
+    padding: 10px;
+}
+
+.my-a {
+    margin-top: auto;
+    margin-bottom: auto;
+}
